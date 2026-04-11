@@ -1,207 +1,352 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Integração GNX Group / Shopee</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integração GNX Group / Shopee</title>
+  <style>
+    :root{
+      --bg:#f3f3f3;
+      --card:#ffffff;
+      --border:#d8d8d8;
+      --text:#303030;
+      --muted:#6d6d6d;
+      --blue-bg:#eef5ff;
+      --blue-border:#4d8ff7;
+      --orange-bg:#fff5e9;
+      --orange-border:#ff8f1f;
+      --shadow:0 1px 2px rgba(0,0,0,.08);
+      --radius:8px;
+    }
 
-<style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f3f3f3;
-  margin: 0;
-  padding: 20px;
-}
+    *{box-sizing:border-box}
 
-.container {
-  max-width: 900px;
-  margin: auto;
-}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Arial, Helvetica, sans-serif;
+      padding:16px;
+    }
 
-.card {
-  background: #fff;
-  border-radius: 10px;
-  padding: 15px;
-  margin-bottom: 15px;
-  border: 1px solid #ddd;
-}
+    .page{
+      max-width:760px;
+      margin:0 auto;
+    }
 
-h1 {
-  margin-bottom: 10px;
-}
+    .hero{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:16px;
+      margin-bottom:12px;
+    }
 
-h3 {
-  margin-top: 0;
-}
+    .hero h1{
+      margin:0 0 8px;
+      font-size:18px;
+      color:#17325c;
+    }
 
-.box-blue {
-  background: #eef5ff;
-  border: 1px solid #4d8ff7;
-  border-radius: 6px;
-  padding: 10px;
-}
+    .hero p{
+      margin:0 0 8px;
+      font-size:12px;
+      line-height:1.45;
+    }
 
-.box-orange {
-  background: #fff6eb;
-  border: 1px solid #ff8c00;
-  border-radius: 6px;
-  padding: 10px;
-}
+    .notice{
+      background:#eaf3ff;
+      border:1px solid #c9ddff;
+      border-radius:6px;
+      padding:10px;
+      font-size:12px;
+      line-height:1.45;
+      color:#24456f;
+      font-weight:700;
+      margin-top:10px;
+    }
 
-footer {
-  text-align: center;
-  font-size: 12px;
-  color: #555;
-  margin-top: 20px;
-}
-</style>
+    .section{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      margin-bottom:12px;
+      overflow:hidden;
+    }
+
+    .section-head{
+      padding:12px 14px;
+      background:#f7f7f7;
+      border-bottom:1px solid #e5e5e5;
+    }
+
+    .section-head h3{
+      margin:0 0 2px;
+      font-size:13px;
+      font-weight:700;
+      color:#404040;
+    }
+
+    .section-head p{
+      margin:0;
+      font-size:10px;
+      color:#8a8a8a;
+    }
+
+    .section-body{
+      padding:12px;
+    }
+
+    .box-blue,
+    .box-orange{
+      border-radius:7px;
+      padding:12px;
+      font-size:12px;
+      line-height:1.5;
+    }
+
+    .box-blue{
+      background:var(--blue-bg);
+      border:2px solid var(--blue-border);
+    }
+
+    .box-orange{
+      background:var(--orange-bg);
+      border:2px solid var(--orange-border);
+    }
+
+    ul{
+      margin:6px 0 0 18px;
+      padding:0;
+    }
+
+    li{
+      margin:4px 0;
+    }
+
+    .small{
+      font-size:10px;
+      color:var(--muted);
+      margin-top:6px;
+    }
+
+    .strong{font-weight:700}
+    .red{color:#d92f2f; font-weight:700}
+    .green{color:#12803a; font-weight:700}
+
+    a{
+      color:#2a5bd7;
+      word-break:break-word;
+    }
+
+    .link-box{
+      background:#fff8f0;
+      border-radius:4px;
+      padding:10px;
+      margin:8px 0;
+    }
+
+    .quote{
+      display:inline-block;
+      background:#fff;
+      border:1px solid #d4d4d4;
+      border-radius:4px;
+      padding:6px 8px;
+      font-weight:700;
+      margin-top:8px;
+    }
+
+    .map-image{
+      width:100%;
+      display:block;
+      border-radius:6px;
+      margin-top:10px;
+      cursor:zoom-in;
+    }
+
+    .map-frame{
+      width:100%;
+      height:350px;
+      border:0;
+      border-radius:6px;
+      display:block;
+    }
+
+    footer{
+      text-align:center;
+      font-size:12px;
+      color:#555;
+      margin-top:18px;
+      padding:16px 10px;
+    }
+
+    footer p{
+      margin:4px 0;
+    }
+  </style>
 </head>
-
 <body>
+  <div class="page">
 
-<div class="container">
+    <div class="hero">
+      <h1>Integração GNX Group / Shopee</h1>
+      <p>Seja bem-vindo(a) à Integração GNX Group / Shopee! Este material foi preparado para te orientar passo a passo antes do seu primeiro dia. Leia cada parte com atenção — isso vai te ajudar a chegar preparado(a), evitar dúvidas e começar sua jornada com segurança e tranquilidade.</p>
 
-  <h1>Integração GNX Group / Shopee</h1>
-
-  <div class="card">
-    <p>Seja bem-vindo(a) à Integração GNX Group / Shopee! Este material foi preparado para te orientar passo a passo antes do seu primeiro dia.</p>
-
-    <div class="box-blue">
-      É muito importante que você leia todo o material com atenção. Caso reste alguma dúvida, envie sua pergunta no grupo de WhatsApp.
+      <div class="notice">
+        ⚠️ É muito importante que você leia todo o material com atenção. Caso reste alguma dúvida, envie sua pergunta no grupo de WhatsApp.
+      </div>
     </div>
-  </div>
 
-  <div class="card">
-    <h3>1 — Boas-vindas e Integração</h3>
-
-    <div class="box-blue">
-      <ul>
-        <li>Integração em <strong>2 dias consecutivos</strong>.</li>
-        <li>Segunda-feira ou Quinta-feira.</li>
-        <li>Horário: <strong>8h às 18h</strong></li>
-        <li>Local: Alameda 4 — Aeroporto Santa Genoveva, Goiânia/GO</li>
-      </ul>
+    <div class="section">
+      <div class="section-head">
+        <h3>1 — Boas-vindas e Integração</h3>
+        <p>Como funciona a integração e onde você deve se apresentar.</p>
+      </div>
+      <div class="section-body">
+        <div class="box-blue">
+          <ul>
+            <li>Integração em <span class="strong">2 dias consecutivos</span>.</li>
+            <li>Blocos: <span class="strong">Segunda–Terça</span> ou <span class="strong">Quinta–Sexta</span>.</li>
+            <li>Horário: <span class="strong">8h às 18h</span>.</li>
+            <li><span class="red">Local fixo:</span> <span class="strong">Alameda 4 — Aeroporto Santa Genoveva, Goiânia/GO</span></li>
+          </ul>
+          <div class="small">(Pesquise no Google Maps: "Log ACP". Essa é a nossa localização.)</div>
+        </div>
+      </div>
     </div>
-  </div>
 
-  <div class="card">
-    <h3>2 — Portaria e Primeiro Acesso</h3>
+    <div class="section">
+      <div class="section-head">
+        <h3>2 — Portaria e Primeiro Acesso</h3>
+        <p>Entrada somente com o aplicativo Key Access.</p>
+      </div>
+      <div class="section-body">
+        <div class="box-blue">
+          <p>No primeiro dia, o acesso ocorre <span class="strong">somente pelo aplicativo Key Access.</span></p>
 
-    <div class="box-blue">
-      <p>No primeiro dia, o acesso ocorre somente pelo aplicativo Key Access.</p>
+          <div class="link-box">
+            <p class="strong">Link para baixar aplicativo:</p>
+            <p>Android:<br>
+              <a href="https://play.google.com/store/apps/details?id=br.com.keyaccess.keyaccesspass&hl=pt_BR" target="_blank">https://play.google.com/store/apps/details?id=br.com.keyaccess.keyaccesspass&hl=pt_BR</a>
+            </p>
+            <p>iOS (Apple):<br>
+              <a href="https://apps.apple.com/br/app/keyaccess-pass/id1481960453" target="_blank">https://apps.apple.com/br/app/keyaccess-pass/id1481960453</a>
+            </p>
+          </div>
 
-      <p><strong>Baixar aplicativo:</strong></p>
+          <ul>
+            <li>Faça o cadastro no <span class="strong">Key Access</span> antes de ir para a empresa.</li>
+            <li>No dia da integração, vá à <span class="strong">Portaria Principal</span> com RG ou CNH.</li>
+            <li>Use o <span class="strong">QR Code</span> do aplicativo na catraca para entrar.</li>
+          </ul>
 
-      <p>
-        Android:<br>
-        <a href="https://play.google.com/store/apps/details?id=br.com.keyaccess.keyaccesspass&hl=pt_BR" target="_blank">Clique aqui</a>
-      </p>
-
-      <p>
-        iOS:<br>
-        <a href="https://apps.apple.com/br/app/keyaccess-pass/id1481960453" target="_blank">Clique aqui</a>
-      </p>
-
-      <ul>
-        <li>Faça o cadastro antes de ir.</li>
-        <li>Leve documento com foto.</li>
-        <li>Use o QR Code para entrada.</li>
-      </ul>
+          <div class="quote">Diga ao agente: “Sou colaborador GNX Group e vim para a integração.”</div>
+        </div>
+      </div>
     </div>
-  </div>
 
-  <div class="card">
-    <h3>3 — Segurança e Vestimenta</h3>
-
-    <div class="box-orange">
-      <ul>
-        <li>❌ Não usar brincos, piercings ou correntes</li>
-        <li>❌ Não usar calça rasgada</li>
-        <li>❌ Não usar chinelo ou sandália</li>
-        <li>✅ Obrigatório calçado fechado</li>
-      </ul>
+    <div class="section">
+      <div class="section-head">
+        <h3>3 — Segurança e Vestimenta</h3>
+        <p>O que não pode e o que é permitido.</p>
+      </div>
+      <div class="section-body">
+        <div class="box-orange">
+          <ul>
+            <li class="red">Não pode: brincos, piercings, alianças, correntes ou pulseiras.</li>
+            <li class="red">Não pode: calça ou bermuda rasgada.</li>
+            <li class="red">Não pode: roupas com política, religião ou futebol.</li>
+            <li class="red">Não pode: sapato ou calçado aberto (sandália, rasteirinha, chinelo, crocs ou semelhantes).</li>
+            <li class="green">É obrigatório o uso de calçado fechado.</li>
+            <li class="green">É permitido bermuda na altura do joelho.</li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </div>
 
-  <div class="card">
-    <h3>4 — Armários e Pertences</h3>
-
-    <div class="box-blue">
-      <ul>
-        <li>Uso de armários rotativos</li>
-        <li>Levar cadeado</li>
-        <li>Retirar itens ao final do turno</li>
-      </ul>
+    <div class="section">
+      <div class="section-head">
+        <h3>4 — Armários e Pertences</h3>
+        <p>Traga seu cadeado e cuide dos seus itens.</p>
+      </div>
+      <div class="section-body">
+        <div class="box-blue">
+          <ul>
+            <li>A unidade dispõe de <span class="strong">armários de uso rotativo</span> para guardar seus pertences.</li>
+            <li>É obrigatório trazer <span class="strong">cadeado e chave próprios</span> desde o primeiro dia.</li>
+            <li>Ao final do turno, leve todos os seus pertences com você.</li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </div>
 
-  <div class="card">
-    <h3>5 — Presença Obrigatória</h3>
-
-    <div class="box-orange">
-      <ul>
-        <li>2 dias completos de integração</li>
-        <li>Faltas devem ser justificadas</li>
-        <li>Treinamentos obrigatórios no segundo dia</li>
-      </ul>
+    <div class="section">
+      <div class="section-head">
+        <h3>5 — Presença Obrigatória</h3>
+        <p>Dois dias completos de integração.</p>
+      </div>
+      <div class="section-body">
+        <div class="box-orange">
+          <ul>
+            <li>A integração tem <span class="strong">dois dias completos</span> e ambos são muito importantes.</li>
+            <li>Caso aconteça um imprevisto e você precise faltar, comunique imediatamente a equipe.</li>
+            <li>No segundo dia acontecem treinamentos obrigatórios essenciais para sua atuação.</li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </div>
 
-  <div class="card">
-    <h3>6 — Alimentação e Rotina</h3>
-
-    <div class="box-blue">
-      <ul>
-        <li>Empresa fornece lanche e refeição</li>
-        <li>Desconto de R$ 3,00</li>
-        <li>Horários organizados por turno</li>
-      </ul>
+    <div class="section">
+      <div class="section-head">
+        <h3>6 — Alimentação e Rotina do Dia</h3>
+        <p>Lanche + refeição principal para todos os turnos.</p>
+      </div>
+      <div class="section-body">
+        <div class="box-blue">
+          <ul>
+            <li>A empresa fornece <span class="strong">um lanche e uma refeição principal</span>.</li>
+            <li>Uso do refeitório possui <span class="strong">desconto de R$ 3,00</span>.</li>
+            <li>Os horários são organizados por turno para evitar filas e manter o fluxo.</li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </div>
 
-  <div class="card">
-    <h3>7 — Localização</h3>
+    <div class="section">
+      <div class="section-head">
+        <h3>7 — Localização</h3>
+        <p>Acesse os links abaixo para visualizar nossa localização.</p>
+      </div>
+      <div class="section-body">
+        <div class="box-blue">
+          <p><span class="strong">Utilize os mapas abaixo para se orientar e planejar seu trajeto até a unidade.</span></p>
 
-    <p>Acesse os links abaixo para visualizar nossa localização.</p>
+          <iframe
+            class="map-frame"
+            src="https://www.google.com/maps?q=Log+ACP+Goiânia&output=embed"
+            loading="lazy">
+          </iframe>
 
-    <div class="box-blue">
+          <a href="mapa-localizacao.png" target="_blank">
+            <img src="mapa-localizacao.png" alt="Mapa localização 1" class="map-image">
+          </a>
 
-      <p><strong>Utilize os mapas abaixo para se orientar e planejar seu trajeto até a unidade.</strong></p>
+          <a href="mapa-localizacao.png.png" target="_blank">
+            <img src="mapa-localizacao.png.png" alt="Mapa localização 2" class="map-image">
+          </a>
 
-      <iframe
-        src="https://www.google.com/maps?q=Log+ACP+Goiânia&output=embed"
-        width="100%"
-        height="350"
-        style="border:0; border-radius:6px;">
-      </iframe>
-
-      <a href="mapa-localizacao.png" target="_blank">
-        <img
-          src="mapa-localizacao.png"
-          alt="Mapa localização 1"
-          style="width:100%; margin-top:10px; border-radius:6px; cursor:zoom-in;">
-      </a>
-
-      <a href="mapa-localizacao.png.png" target="_blank">
-        <img
-          src="mapa-localizacao.png.png"
-          alt="Mapa localização 2"
-          style="width:100%; margin-top:10px; border-radius:6px; cursor:zoom-in;">
-      </a>
-
-      <p style="font-size:12px; margin-top:10px;">
-        (Pesquise no Google Maps: "Log ACP". Essa é a nossa localização.)
-      </p>
-
+          <p class="small">(Pesquise no Google Maps: "Log ACP". Essa é a nossa localização.)</p>
+        </div>
+      </div>
     </div>
+
+    <footer>
+      <p>Material informativo — GNX Group / Shopee.</p>
+      <p><strong>Aline Bento Rodrigues - Supervisora de R&S</strong></p>
+    </footer>
+
   </div>
-
-  <footer>
-    <p>Material informativo — GNX Group / Shopee.</p>
-    <p><strong>Aline Bento Rodrigues - Supervisora de R&S</strong></p>
-  </footer>
-
-</div>
-
 </body>
 </html>
